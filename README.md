@@ -89,6 +89,11 @@ python overlay_trajectories.py --tif movie.tif --csv tracks.csv \
 
 # Length-matched example tracks
 python plot_state_examples.py --tif movie.tif --csv tracks.csv --saspt-csv saspt.csv --match-length 24
+
+# Social-media MP4 (1920x1080): the three multi-zoom example tracks build up on the raw movie,
+# then each population's name, D and track length are shown (needs ffmpeg, e.g. pip install imageio-ffmpeg)
+python animate_state_examples.py --tif movie.tif --csv tracks.csv --saspt-csv saspt.csv \
+    --out spt_state_examples_buildup.mp4
 ```
 
 ## Methods
@@ -104,6 +109,7 @@ render_figures.py                  # build all figures
 overlay_trajectories.py            # trajectory overlay with zoom inset
 overlay_trajectories_multizoom.py  # full field of view + three zoom panels
 plot_state_examples.py             # representative track per population
+animate_state_examples.py          # MP4: example tracks building up, then population info
 plot_saspt_log_vs_linear.py        # saSPT distribution plots
 saspt_classify.py                  # per-track population assignment
 msd.py                             # per-track MSD diffusion coefficient
